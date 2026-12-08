@@ -1,0 +1,6 @@
+# Pinned MIT transport only; LifeOS does not use its SQLite/API/MCP surfaces.
+mi-fitness-mcp @ git+https://github.com/HUAYUE1024/mi-fitness-mcp-cn.git@1767b4921ad94e38a68ac77cbb0bdf809a92864d
+
+# Cloud headless credential store and optional health-only SOCKS proxy.
+pycryptodome
+httpx[socks]

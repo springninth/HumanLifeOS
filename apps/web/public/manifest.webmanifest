@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "DJlife_OS · 生活档案",
+  "short_name": "DJlife_OS",
+  "description": "记录生活，保存记忆。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf8",
+  "theme_color": "#fbfaf8",
+  "lang": "zh-CN",
+  "icons": [
+    {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

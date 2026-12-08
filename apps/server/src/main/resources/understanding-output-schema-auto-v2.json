@@ -1,0 +1,491 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidates",
+    "memory_candidates",
+    "association_candidates"
+  ],
+  "properties": {
+    "candidates": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quote",
+          "classification",
+          "event",
+          "finance",
+          "collection",
+          "project_suggestion"
+        ],
+        "properties": {
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "occurred",
+              "planned",
+              "negated",
+              "uncertain"
+            ]
+          },
+          "event": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "event_date",
+                  "category",
+                  "title",
+                  "body",
+                  "status"
+                ],
+                "properties": {
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "occurred",
+                      "planned",
+                      "unknown",
+                      "cancelled"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "finance": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "event_date",
+                  "title",
+                  "kind",
+                  "amount",
+                  "category",
+                  "note"
+                ],
+                "properties": {
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "expense",
+                      "income",
+                      "transfer",
+                      "refund"
+                    ]
+                  },
+                  "amount": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[0-9]{1,12}(\\.[0-9]{1,2})?$",
+                    "maxLength": 15,
+                    "description": "Positive RMB decimal string only, e.g. 20.00; null when unknown or ambiguous. No currency symbols, units, commas or conversion."
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "collection": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "kind",
+                  "notes",
+                  "occurred_on"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "device",
+                      "box",
+                      "game",
+                      "photo",
+                      "ticket",
+                      "trip",
+                      "other"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string"
+                  },
+                  "occurred_on": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "project_suggestion": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "memory_candidates": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quote",
+          "claim",
+          "kind",
+          "reason",
+          "basis",
+          "change_proposal",
+          "automation",
+          "temporal_scope"
+        ],
+        "properties": {
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "experience",
+              "preference"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "inferred"
+            ]
+          },
+          "change_proposal": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "replaces",
+                  "reason"
+                ],
+                "properties": {
+                  "replaces": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "id",
+                      "version"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "memory"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[0-9a-fA-F-]{36}$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      }
+                    }
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                }
+              }
+            ]
+          },
+          "automation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action",
+              "reliability",
+              "significance",
+              "target",
+              "evidence",
+              "reason"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "create",
+                  "reinforce",
+                  "refine",
+                  "conflict",
+                  "evolve"
+                ]
+              },
+              "reliability": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "significance": {
+                "type": "string",
+                "enum": [
+                  "ordinary",
+                  "major"
+                ]
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "id",
+                      "version"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "memory"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence_id",
+                    "quote"
+                  ],
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "quote": {
+                      "type": "string",
+                      "maxLength": 4000
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          },
+          "temporal_scope": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "current_self_report",
+              "current_synthesis",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "association_candidates": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quote",
+          "reason",
+          "target_type",
+          "target_id",
+          "target_version",
+          "fact_slot",
+          "automation"
+        ],
+        "properties": {
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "project",
+              "task",
+              "finance_manual_record",
+              "finance_ledger_event",
+              "collection"
+            ]
+          },
+          "target_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F-]{36}$"
+          },
+          "target_version": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "fact_slot": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "finance",
+              "collection",
+              null
+            ]
+          },
+          "automation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reliability",
+              "basis"
+            ],
+            "properties": {
+              "reliability": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "basis": {
+                "type": "string",
+                "enum": [
+                  "explicit_context",
+                  "inferred"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

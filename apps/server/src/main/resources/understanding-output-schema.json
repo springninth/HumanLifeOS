@@ -1,0 +1,181 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidates"
+  ],
+  "properties": {
+    "candidates": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quote",
+          "classification",
+          "event",
+          "finance",
+          "collection"
+        ],
+        "properties": {
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "occurred",
+              "planned",
+              "negated",
+              "uncertain"
+            ]
+          },
+          "event": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "event_date",
+                  "category",
+                  "title",
+                  "body",
+                  "status"
+                ],
+                "properties": {
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "occurred",
+                      "planned",
+                      "unknown",
+                      "cancelled"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "finance": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "event_date",
+                  "title",
+                  "kind",
+                  "amount",
+                  "category",
+                  "note"
+                ],
+                "properties": {
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "expense",
+                      "income",
+                      "transfer",
+                      "refund"
+                    ]
+                  },
+                  "amount": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[0-9]{1,12}(\\.[0-9]{1,2})?$",
+                    "maxLength": 15,
+                    "description": "Positive RMB decimal string only, e.g. 20.00; null when unknown or ambiguous. No currency symbols, units, commas or conversion."
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "collection": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "kind",
+                  "notes",
+                  "occurred_on"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "device",
+                      "box",
+                      "game",
+                      "photo",
+                      "ticket",
+                      "trip",
+                      "other"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string"
+                  },
+                  "occurred_on": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

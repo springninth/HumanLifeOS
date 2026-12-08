@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "thought",
+    "tool_calls",
+    "text",
+    "citations",
+    "limitations"
+  ],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "tool_calls",
+        "final"
+      ]
+    },
+    "thought": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "tool_calls": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool",
+          "arguments_json"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "inspect_data_coverage",
+              "query_finance",
+              "aggregate_finance",
+              "browse_by_date",
+              "search_records",
+              "read_record",
+              "query_health_and_activity",
+              "query_projects_and_tasks",
+              "read_memories",
+              "get_system_config"
+            ]
+          },
+          "arguments_json": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        }
+      }
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 30000
+    },
+    "citations": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "quote"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    }
+  }
+}

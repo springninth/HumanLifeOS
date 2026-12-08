@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LifeOS">
+  <meta name="color-scheme" content="light">
+  <title>LifeOS · 今日</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    html,body{margin:0;min-height:100%;background:#f7f7f5}
+    #app{visibility:hidden}
+    html.djlife-ready #app{visibility:visible}
+    #djlife-startup{
+      position:fixed;inset:0;z-index:2147483640;display:grid;place-items:center;
+      box-sizing:border-box;padding:calc(32px + env(safe-area-inset-top,0px)) 24px calc(32px + env(safe-area-inset-bottom,0px));
+      background:#f7f7f5;color:#1d1d1f;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI",sans-serif;
+      transition:opacity .38s cubic-bezier(.22,1,.36,1),visibility .38s;
+    }
+    html.djlife-ready #djlife-startup{opacity:0;visibility:hidden;pointer-events:none}
+    .djlife-startup-content{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;max-width:340px}
+    .djlife-startup-mark{
+      display:grid;place-items:center;width:60px;height:60px;border-radius:18px;
+      color:#f9fafc;background:#18212c;border:1px solid #293443;
+      box-shadow:0 14px 32px rgba(24,33,44,.16);
+    }
+    .djlife-startup-mark svg{display:block}
+    .djlife-startup-name{font-size:22px;font-weight:720;letter-spacing:-.04em}
+    .djlife-startup-subtitle{margin:0;color:#6e6e73;font-size:13px;line-height:1.8}
+    .djlife-startup-track{position:relative;margin-top:6px;width:96px;height:3px;overflow:hidden;border-radius:999px;background:#e0e3e1}
+    .djlife-startup-track::after{
+      content:"";position:absolute;inset:0 auto 0 0;width:36px;border-radius:999px;background:#0071e3;
+      animation:djlife-startup-progress 1.4s cubic-bezier(.65,0,.35,1) infinite alternate;
+    }
+    .djlife-startup-slow{opacity:0;margin:5px 0 0;color:#6e6e73;font-size:12px;line-height:1.7;animation:djlife-startup-slow 0s linear 9s forwards}
+    .djlife-startup-retry{visibility:hidden;animation:djlife-startup-retry 0s linear 9s forwards}
+    .djlife-startup-retry button{padding:9px 16px;border:1px solid #b8d6f7;border-radius:10px;background:#fff;color:#0066cc;font:inherit;cursor:pointer}
+    @keyframes djlife-startup-progress{from{transform:translateX(0)}to{transform:translateX(58px)}}
+    @keyframes djlife-startup-slow{to{opacity:1}}
+    @keyframes djlife-startup-retry{to{visibility:visible}}
+    @media(prefers-reduced-motion:reduce){
+      #djlife-startup{transition:none}
+      .djlife-startup-track::after{animation:none;transform:translateX(29px)}
+    }
+  </style>
+</head>
+<body>
+  <div id="djlife-startup" role="status" aria-live="polite" aria-label="LifeOS 正在启动">
+    <div class="djlife-startup-content">
+      <div class="djlife-startup-mark" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11.5" stroke="#f9fafc" stroke-opacity=".38" stroke-width="1.6"/><path d="M6.4 19.6c2.9-2.3 6.1-3.5 9.6-3.5s6.7 1.2 9.6 3.5" stroke="#f9fafc" stroke-width="1.9" stroke-linecap="round"/><path d="M9.6 23.4c2-1.3 4.1-1.9 6.4-1.9s4.4.6 6.4 1.9" stroke="#94b6a8" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="10.6" r="2.9" fill="#0071e3"/></svg></div>
+      <strong class="djlife-startup-name">LifeOS</strong>
+      <p class="djlife-startup-subtitle">你的生活，持续生长</p>
+      <div class="djlife-startup-track" aria-hidden="true"></div>
+      <p class="djlife-startup-slow">正在等待网络或身份验证完成…</p>
+      <form class="djlife-startup-retry" action="" method="get"><button type="submit">重新尝试</button></form>
+    </div>
+  </div>
+  <div id="app"></div>
+  <noscript>LifeOS 需要启用 JavaScript 才能使用。请在浏览器设置中开启。</noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

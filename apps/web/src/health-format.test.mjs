@@ -1,0 +1,9 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {dateOffset,duration,metric,barWidth,aggregateSleepStages,aggregateSourceStages} from './health-format.ts'
+test('inclusive range starts 6 or 29 days before selected date',()=>{assert.equal(dateOffset('2026-03-01',-6),'2026-02-23');assert.equal(dateOffset('2026-01-01',-29),'2025-12-03')})
+test('missing values differ from observed zero',()=>{assert.equal(metric(null,'步'),'暂无');assert.equal(metric(0,'步'),'0 步');assert.equal(duration(null),'暂无');assert.equal(duration(0),'0 小时 0 分钟')})
+test('sleep displays hour and minute units',()=>assert.equal(duration(430),'7 小时 10 分钟'))
+test('bars handle absent data and avoid division by zero',()=>{assert.equal(barWidth(null,100),0);assert.equal(barWidth(0,0),0);assert.equal(barWidth(50,100),50);assert.equal(barWidth(200,100),100)})
+test('sleep stage aggregation sums repeated segments, preserves zero and unknown types, and leaves source intact',()=>{const stages=[{stage:'light',minutes:14},{stage:'awake',minutes:2},{stage:'light',minutes:20},{stage:'unknown',minutes:0},{stage:'awake',minutes:3},{stage:'unknown',minutes:7},{stage:'deep',minutes:0}];const before=JSON.stringify(stages);assert.deepEqual(aggregateSleepStages(stages),[{stage:'light',minutes:34},{stage:'awake',minutes:5},{stage:'unknown',minutes:7},{stage:'deep',minutes:0}]);assert.equal(aggregateSleepStages(stages).reduce((sum,item)=>sum+item.minutes,0),46);assert.equal(JSON.stringify(stages),before)})
+test('source stage codes are summed without inferred stage labels or mutating source',()=>{const source=[{code:'2',minutes:5},{code:'4',minutes:8},{code:'2',minutes:12},{code:'unknown',minutes:0},{code:'4',minutes:3}];const before=JSON.stringify(source);assert.deepEqual(aggregateSourceStages(source),[{code:'2',minutes:17},{code:'4',minutes:11},{code:'unknown',minutes:0}]);assert.equal(JSON.stringify(source),before)})

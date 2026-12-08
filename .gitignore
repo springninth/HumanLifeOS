@@ -1,0 +1,21 @@
+/DJ's D/
+/.runtime/
+**/.runtime/
+/data/
+/backups/
+**/node_modules/
+**/dist/
+**/target/
+**/test-results/
+**/playwright-report/
+.env
+*.log
+.DS_Store
+**/__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.env.*
+!.env.example
+*.pem
+*.key
+/apps/web/qa-*-20*.mjs

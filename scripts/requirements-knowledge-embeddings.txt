@@ -1,0 +1,4 @@
+# Local embedding runtime versions available on the release host (Python 3.12).
+onnxruntime==1.27.0
+numpy==1.26.4
+tokenizers==0.23.1

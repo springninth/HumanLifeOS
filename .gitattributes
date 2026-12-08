@@ -1,0 +1,4 @@
+# Ubuntu service/release files must remain executable text after Windows checkout.
+deploy/cloud/*.sh text eol=lf
+deploy/cloud/*.service text eol=lf
+deploy/cloud/*.example text eol=lf

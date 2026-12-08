@@ -1,0 +1,5 @@
+import {request} from './api'
+export type HistoryMemoryLocator={source_type:'capture'|'journal'|'source';source_id:string;source_date:string|null;purpose:'memory_history'|'record';job_id?:string|null}
+export type HistoryMemoryPage={scope_revision:number;state:string;discovery_complete:boolean;coverage:Record<string,number>;items:{id:string;source:{type:'capture'|'journal'|'source';id:string;revision:number;date:string|null;title:string;available:boolean};disposition:string;reason:string|null;job:null|{id:string;purpose:string;status:string};locator:HistoryMemoryLocator}[];total:number;has_more:boolean;next_offset:number|null;as_of:string}
+export const readHistoryMemory=(offset=0,limit=20)=>request<HistoryMemoryPage>('/record-understanding/history-memory?'+new URLSearchParams({offset:String(offset),limit:String(limit)}))
+export const historyMemoryState=(state:string)=>({disabled:'已有资料尚未启用',waiting_authorization:'范围已保存，等待开启自动积累认识',discovering:'正在逐步发现范围内资料',processing:'正在按原预算积累认识',waiting_budget:'等待可用日预算，成功部分保留',waiting_retry:'等待恢复条件与重试间隔',complete:'当前已发现资料已处理；后续改版仍会检查'} as Record<string,string>)[state]||'状态待读取'
